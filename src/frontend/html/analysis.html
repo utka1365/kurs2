@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="pragma" content="no-cache" />
+  <meta http-equiv="expires" content="0" />
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="/frontend/css/analysis.css">
+  <title>Главная</title>
+</head>
+<body>
+<header>
+  <ul>
+    <a href="/" id="home"><li><span>Главная</span></li></a>
+    <a href="/tickets" id="tickets"><li><span>Билеты</span></li></a>
+    <a href="/choose_month" id="analysis"><li><span>Анализ продаж</span></li></a>
+    {% if user.role == true %}
+    <a href="/users" id="users"><li><span>Учетные записи</span></li></a>
+    {% endif %}
+    <li class = "profile"><div>
+      <a id="main_point"><span>{{ user.login }}</span></a>
+      <div class = "dropdown_profile">
+        <ul>
+          <li><a href = "signin"><span>Войти</span></a></li>
+          <li><a href = "signup"><span>Зарегистрироваться</span></a></li>
+        </ul>
+      </div>
+    </div></li>
+  </ul>
+</header>
+<main>
+  <div class="box">
+    <p id="profit">Общий доход за месяц: {{ profit }}<p>
+    <ul>
+      <table>
+        <tr id="head_of_table">
+          <th>Вид транспорта</th>
+          <th>Количество билетов</th>
+        </tr>
+        {% for transport in transports %}
+        <tr>
+          <td>{{ transport.name }}</td>
+          <td>{{ transport.cnt }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </ul>
+  </div>
+</main>
+</body>
+</html>

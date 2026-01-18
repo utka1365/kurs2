@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="0" />
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/frontend/css/addticket.css">
+    <title>Добавление рейса</title>
+</head>
+<body>
+<header>
+    <ul>
+        <a href="/" id="home"><li><span>Главная</span></li></a>
+        <a href="/tickets" id="tickets"><li><span>Билеты</span></li></a>
+        <a href="/choose_month" id="analysis"><li><span>Анализ продаж</span></li></a>
+        {% if user.role == true %}
+        <a href="/users" id="users"><li><span>Учетные записи</span></li></a>
+        {% endif %}
+        <li class = "profile"><div>
+            <a id="main_point"><span>{{ user.login }}</span></a>
+            <div class = "dropdown_profile">
+                <ul>
+                    <li><a href = "signin"><span>Войти</span></a></li>
+                    <li><a href = "signup"><span>Зарегистрироваться</span></a></li>
+                </ul>
+            </div>
+        </div></li>
+    </ul>
+</header>
+<main>
+    <h1 id="main_label">Введите данные о рейсе</h1>
+    <form action="/addticket" method="post" enctype="application/x-www-form-urlencoded">
+        <ul id="data">
+            <li>
+                <label>Год отправления:</label>
+            </li>
+            <li>
+                <input
+                        type="number"
+                        id="year"
+                        name="year"
+                        min="2025"
+                        step="1"
+                        required
+                >
+            </li>
+            <li>
+                <label>Месяц отправления:</label>
+            </li>
+            <li>
+                <input
+                        type="number"
+                        id="month"
+                        name="month"
+                        min="1"
+                        max="12"
+                        step="1"
+                        required
+                >
+            </li>
+            <li>
+                <label>Вид транспорта:</label>
+            </li>
+            <li>
+                <input
+                        type="text"
+                        id="transport"
+                        name="transport"
+                        size="30"
+                        required
+                >
+            </li>
+            <li>
+                <label>Продано билетов:</label>
+            </li>
+            <li>
+                <input
+                        type="number"
+                        id="count"
+                        name="count"
+                        min="0"
+                        step="1"
+                        value="0"
+                        required
+                >
+            </li>
+            <li>
+                <label>Стоимость билета:</label>
+            </li>
+            <li>
+                <input
+                        type="number"
+                        id="cost"
+                        name="cost"
+                        min="0.01"
+                        step="0.01"
+                        required
+                >
+            </li>
+        </ul>
+        <ul id="buttons">
+            <li>
+                <input
+                        type="reset"
+                        id="reset"
+                        value="Сбросить"
+                >
+            </li>
+            <li>
+                <input
+                        type="submit"
+                        id="submit"
+                        value="Добавить"
+                >
+            </li>
+        </ul>
+    </form>
+</main>
+</body>
+</html>

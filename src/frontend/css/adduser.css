@@ -1,0 +1,175 @@
+body{
+    background-color: dimgray;
+    font-family: 'Arial';
+}
+
+header{
+    background-color: white;
+    height: 35px;
+    position: absolute;
+    top: 0%;
+    width: 100%;
+}
+
+header ul li{
+    display: inline;
+    list-style-type: none;
+}
+
+header a{
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    text-decoration: none;
+}
+
+#home{
+    left: 300px;
+    height: 35px;
+    position: absolute;
+    text-align: center;
+    top: 0;
+    width: 150px;
+}
+
+#tickets{
+    left: 450px;
+    height: 35px;
+    position: absolute;
+    text-align: center;
+    top: 0;
+    width: 150px;
+}
+
+#analysis{
+    left: 600px;
+    height: 35px;
+    position: absolute;
+    text-align: center;
+    top: 0%;
+    width: 250px;
+}
+
+#users{
+    left: 850px;
+    height: 35px;
+    position: absolute;
+    text-align: center;
+    top: 0%;
+    width: 250px;
+}
+
+.profile{
+    flex: auto;
+    height: 35px;
+    position: relative;
+    text-align: center;
+    top: -16px;
+    width: 350px;
+    float: right;
+}
+
+.profile:hover ul{
+    display: flex;
+}
+
+.profile a{
+    background-color: white;
+    display: block;
+    height: 35px;
+    text-decoration: none;
+}
+
+.profile a:hover{
+    background-color: white;
+}
+
+.profile a:focus{
+    outline: none;
+    background-color: white;
+}
+
+.dropdown_profile ul{
+    display: none;
+    flex-direction: column;
+    list-style-type: none;
+    right: 0px;
+    position: absolute;
+    width: 100%;
+}
+
+.dropdown_profile ul li{
+    padding: 0%;
+}
+
+span{
+    font-size: 27px;
+    color: black;
+}
+
+main{
+    background-color: white;
+    height: 400px;
+    width: 500px;
+    top: 10%;
+    left: 35%;
+    position: absolute;
+}
+
+#main_label{
+    font-size: 21px;
+    font-weight: normal;
+    text-align: center;
+}
+
+main ul{
+    left: 15%;
+    list-style-type: none;
+    position: relative;
+}
+
+#data{
+    left: 19%;
+}
+
+#data input{
+    box-sizing: border-box;
+    margin: 7px;
+    width: 220px;
+}
+
+#data input:focus{
+    outline: none;
+    border-color: #9ecaed;
+    box-shadow: 0 0 10px #9ecaed;
+}
+
+#radiobuttons{
+    left: -20%;
+    position: relative;
+}
+
+#admin_label{
+    left: 30%;
+    position: absolute;
+    top: 10%;
+}
+
+#user_label{
+    left: 30%;
+    position: absolute;
+    top: 60%;
+}
+
+#buttons{
+    left: 17.5%;
+}
+
+#buttons li{
+    display: inline;
+    padding: 5%;
+}
+
+#submit{
+    background-color: green;
+    color: white;
+}

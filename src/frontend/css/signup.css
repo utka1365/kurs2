@@ -1,0 +1,116 @@
+body{
+    background-color: dimgray;
+}
+
+header{
+    background-color: white;
+    height: 35px;
+    position: absolute;
+    top: 0%;
+    width: 100%;
+}
+
+header ul li{
+    display: inline;
+    list-style-type: none;
+}
+
+header a{
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    text-decoration: none;
+}
+
+#home{
+    left: 500px;
+    height: 35px;
+    position: absolute;
+    text-align: center;
+    top: 0%;
+    width: 150px;
+}
+
+#tickets{
+    left: 650px;
+    height: 35px;
+    position: absolute;
+    text-align: center;
+    top: 0%;
+    width: 150px;
+}
+
+#users{
+    left: 800px;
+    height: 35px;
+    position: absolute;
+    text-align: center;
+    top: 0%;
+    width: 250px;
+}
+
+.profile{
+    flex: auto;
+    height: 35px;
+    position: relative;
+    text-align: center;
+    top: -16px;
+    width: 350px;
+    float: right;
+}
+
+.profile:hover ul{
+    display: flex;
+}
+
+.profile a{
+    background-color: white;
+    display: block;
+    height: 35px;
+    text-decoration: none;
+}
+
+.profile a:hover{
+    background-color: white;
+}
+
+.profile a:focus{
+    outline: none;
+    background-color: white;
+}
+
+.dropdown_profile ul{
+    display: none;
+    flex-direction: column;
+    list-style-type: none;
+    right: 0px;
+    position: absolute;
+    width: 100%;
+}
+
+.dropdown_profile ul li{
+    padding: 0%;
+}
+
+span{
+    font-size: 27px;
+    color: black;
+}
+
+#box{
+    background-color: white;
+    width: 500px;
+    height: 300px;
+    position: absolute;
+    top: 30%;
+    left: 35%;
+}
+
+#box h1{
+    font-size: 40px;
+    text-align: center;
+}
+
+#box ul{
+    list-style-type: none;
+    padding-left: 25%;
+}

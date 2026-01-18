@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="0" />
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/frontend/css/signin.css">
+    <title>Авторизация</title>
+</head>
+<body>
+<form id="box" action="/signin" method="post" enctype="application/x-www-form-urlencoded">
+    <h1>Вход</h1>
+    <ul>
+        <li><label>Логин</label></li>
+        <li><input
+                type="text"
+                id="login"
+                name="login"
+                required
+                size="30"
+        ></li>
+        <li><label>Пароль</label></li>
+        <li><input
+                type="password"
+                id="password"
+                name="password"
+                required
+                size="30"
+        ></li>
+        <li><button>Войти</button></li>
+        <li>Нет Аккаунта? <a href="/signup">Зарегистрироваться</a></li>
+    </ul>
+</form>
+</body>
+</html>

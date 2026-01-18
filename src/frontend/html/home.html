@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="0" />
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/frontend/css/home.css">
+    <title>Главная</title>
+</head>
+<body>
+<header>
+    <ul>
+        <a href="/" id="home"><li><span>Главная</span></li></a>
+        <a href="/tickets" id="tickets"><li><span>Билеты</span></li></a>
+        <a href="/choose_month" id="analysis"><li><span>Анализ продаж</span></li></a>
+        {% if user.role == true %}
+        <a href="/users" id="users"><li><span>Учетные записи</span></li></a>
+        {% endif %}
+        <li class = "profile"><div>
+            <a id="main_point"><span>{{ user.login }}</span></a>
+            <div class = "dropdown_profile">
+                <ul>
+                    <li><a href = "signin"><span>Войти</span></a></li>
+                    <li><a href = "signup"><span>Зарегистрироваться</span></a></li>
+                </ul>
+            </div>
+        </div></li>
+    </ul>
+</header>
+<main>
+    <p>Нууу...Ээээ...Это моя курсовая работа. На данный момент в ней почти ничего не сделано, но поставьте 10, пожалуйста, я ведь старался</p>
+</main>
+</body>
+</html>

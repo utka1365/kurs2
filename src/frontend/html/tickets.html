@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="0" />
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/frontend/css/tickets.css">
+    <title>Билеты</title>
+</head>
+<body>
+<header>
+    <ul>
+        <a href="/" id="home"><li><span>Главная</span></li></a>
+        <a href="/tickets" id="tickets"><li><span>Билеты</span></li></a>
+        <a href="/choose_month" id="analysis"><li><span>Анализ продаж</span></li></a>
+        {% if user.role == true %}
+        <a href="/users" id="users"><li><span>Учетные записи</span></li></a>
+        {% endif %}
+        <li class = "profile"><div>
+            <a id="main_point"><span>{{ user.login }}</span></a>
+            <div class = "dropdown_profile">
+                <ul>
+                    <li><a href = "signin"><span>Войти</span></a></li>
+                    <li><a href = "signup"><span>Зарегистрироваться</span></a></li>
+                </ul>
+            </div>
+        </div></li>
+    </ul>
+</header>
+<main>
+    <form id="sort" action="/sort" method="post" enctype="application/x-www-form-urlencoded">
+        <input type="submit" id="make_sort" value="Сортировать">
+        <table>
+            <tr id="head_of_table">
+                <th>Дата отправления
+                    <input type="radio" name="num" value="1" id="sort_1" hidden>
+                    <label for="sort_1"><img src="/frontend/html/images/up.png" width="10"></label>
+                    <input type="radio" name="num" value="2" id="sort_2" hidden>
+                    <label for="sort_2"><img src="/frontend/html/images/down.png" width="10"></label>
+                </th>
+                <th>Вид транспорта
+                    <input type="radio" name="num" value="3" id="sort_3" hidden>
+                    <label for="sort_3"><img src="/frontend/html/images/up.png" width="10"></label>
+                    <input type="radio" name="num" value="4" id="sort_4" hidden>
+                    <label for="sort_4"><img src="/frontend/html/images/down.png" width="10"></label>
+                </th>
+                <th>Количество билетов
+                    <input type="radio" name="num" value="5" id="sort_5" hidden>
+                    <label for="sort_5"><img src="/frontend/html/images/up.png" width="10"></label>
+                    <input type="radio" name="num" value="6" id="sort_6" hidden>
+                    <label for="sort_6"><img src="/frontend/html/images/down.png" width="10"></label>
+                </th>
+                <th>Стоимость билета
+                    <input type="radio" name="num" value="7" id="sort_7" hidden>
+                    <label for="sort_7"><img src="/frontend/html/images/up.png" width="10"></label>
+                    <input type="radio" name="num" value="8" id="sort_8" hidden>
+                    <label for="sort_8"><img src="/frontend/html/images/down.png" width="10"></label>
+                </th>
+                <th></th>
+                <th></th>
+            </tr>
+            {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket.month }}.{{ ticket.year }}</td>
+                <td>{{ ticket.transport }}</td>
+                <td>{{ ticket.count }}</td>
+                <td>{{ ticket.cost }}</td>
+                <td><a href="/updateticket/{{ ticket.id }}">
+                    {% if user.role %}
+                    <img src="/frontend/html/images/update.png" id="update">
+                    {% endif %}
+                </a></td>
+                <td><a href="/deleteticket/{{ ticket.id }}">
+                    {% if user.role %}
+                    <img src="/frontend/html/images/delete.png" id="delete">
+                    {% endif %}
+                </a></td>
+            </tr>
+            {% endfor %}
+            {% if user.role %}
+            <tr id="bottom">
+                <td colspan="6"><a href="/addticket">+</a></td>
+            </tr>
+            {% endif %}
+        </table>
+        <input type="radio" name="num" value="0" id="sort_default" hidden checked>
+    </form>
+    <form id="search" action="/search" method="post" enctype="application/x-www-form-urlencoded">
+        <label id="search_label">Поиск</label>
+        <ul>
+            <li>
+                <label>Год отправления</label>
+            </li>
+            <li>
+                <input
+                        type="number"
+                        id="year"
+                        name="year"
+                        min="2025"
+                        step="1"
+                >
+            </li>
+            <li>
+                <label>Месяц отправления</label>
+            </li>
+            <li>
+                <input
+                        type="number"
+                        id="month"
+                        name="month"
+                        min="1"
+                        max="12"
+                        step="1"
+                >
+            </li>
+            <li>
+                <label>Вид транспорта</label>
+            </li>
+            <li>
+                <input
+                        type="text"
+                        id="transport"
+                        name="transport"
+                        size="30"
+                >
+            </li>
+            <li>
+                <label>Количество билетов</label>
+            </li>
+            <li>
+                <input
+                        type="number"
+                        id="count"
+                        name="count"
+                        min="0"
+                        step="1"
+                >
+            </li>
+            <li>
+                <label>Стоимость билета</label>
+            </li>
+            <li>
+                <input
+                        type="number"
+                        id="cost"
+                        name="cost"
+                        min="0.01"
+                        step="0.01"
+                >
+            </li>
+            <li>
+                <input
+                        type="submit"
+                        id="find"
+                        name="find"
+                        value="найти"
+                >
+            </li>
+        </ul>
+    </form>
+</main>
+</body>
+</html>
